@@ -1,0 +1,51 @@
+<odoo>
+    <data>
+        <!-- Form View -->
+        <record model="ir.ui.view" id="create_attendee_form_view">
+            <field name="name">academic.create.attendee.wizard.form</field>
+            <field name="model">academic.create.attendee.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Add attendee">
+                    <group>
+                        <field name="session_ids" widget="many2many_tags"/>
+                        <field name="attendee_ids">
+                            <tree string="Attendees" editable="bottom">
+                                <field name="partner_id"/>
+                            </tree>
+                        </field>
+                    </group>
+                    <footer>
+                        <button string="Cancel" class="btn-secondary" special="cancel"/>
+                        <button string="Add Attendees" type="object" name="action_add_attendee" class="btn-primary"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action to open Wizard -->
+        <record model="ir.actions.act_window" id="create_attendee_wizard_action">
+            <field name="name">Add Attendee</field>
+            <field name="res_model">academic.create.attendee.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Menu Item -->
+        <menuitem name="Add Attendee" parent="academic_1"
+              id="create_attendee_wizard_menu"
+              sequence="40"
+              action="create_attendee_wizard_action"/>
+
+        <!-- Context Menu Action (Action Bound to Session) -->
+        <record id="session_create_attendee_wizard" model="ir.actions.act_window">
+             <field name="name">Add Attendees</field>
+             <field name="res_model">academic.create.attendee.wizard</field>
+             <field name="view_mode">form</field>
+             <field name="target">new</field>
+             <field name="binding_model_id" ref="model_academic_session"/>
+             <field name="binding_view_types">list,form</field>
+             <field name="groups_id" eval="[(4, ref('academic_management.group_manager'))]"/>
+        </record>
+
+    </data>
+</odoo>
